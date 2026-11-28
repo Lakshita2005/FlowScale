@@ -61,15 +61,24 @@ func main() {
 	userRepo := repository.NewUserRepo(db)
 	wfRepo := repository.NewWorkflowRepo(db)
 
-	// Seed admin user
-	if user, err := userRepo.GetUserByUsername(context.Background(), "admin"); err != nil || user == nil {
-		// Create admin user if it doesn't exist
-		hash, _ := bcrypt.GenerateFromPassword([]byte("admin"), bcrypt.DefaultCost)
-		_ = userRepo.CreateUser(context.Background(), &models.User{
-			ID:           uuid.NewString(),
-			Username:     "admin",
-			PasswordHash: string(hash),
-		})
+	// Seed default users
+	usersToSeed := []struct {
+		username string
+		password string
+	}{
+		{username: "admin", password: "admin"},
+		{username: "lakshita", password: "123456"},
+	}
+
+	for _, u := range usersToSeed {
+		if user, err := userRepo.GetUserByUsername(context.Background(), u.username); err != nil || user == nil {
+			hash, _ := bcrypt.GenerateFromPassword([]byte(u.password), bcrypt.DefaultCost)
+			_ = userRepo.CreateUser(context.Background(), &models.User{
+				ID:           uuid.NewString(),
+				Username:     u.username,
+				PasswordHash: string(hash),
+			})
+		}
 	}
 
 	mq, err := queue.NewRabbitMQ(cfg.RabbitMQURL)
