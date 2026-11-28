@@ -1,0 +1,10 @@
+.git
+.github
+bin/
+tmp/
+*.exe
+*.log
+.DS_Store
+web/node_modules/
+flowscale.db
+pgdata/
