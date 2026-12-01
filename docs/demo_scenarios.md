@@ -128,7 +128,22 @@ This demonstrates what happens when a workflow fails fatally and needs to undo p
 
 ---
 
-## 4. Scheduled CRON Workflows Demo
+## 4. Terminal Failure & DLQ Demo (`ECommerce-FailureDemo`)
+
+This demonstrates a workflow that fails terminally without compensations, ending in the `FAILED` state and sending the failed task to the Dead Letter Queue (DLQ).
+
+**Activities:**
+1. `reserve-inventory` (Succeeds)
+2. `always-fail` (Retries up to `max_attempts: 2`, then fails terminally)
+
+**How to demo:**
+1. Start `ECommerce-FailureDemo` from the **Workflows** tab.
+2. Open the **Executions** tab to show `reserve-inventory` succeeding, `always-fail` retrying, and the execution transitioning to `FAILED`.
+3. Open the **DLQ / Compensations** tab to show the dead-lettered `always-fail` activity.
+
+---
+
+## 5. Scheduled CRON Workflows Demo
 
 This demonstrates how FlowScale can act as a highly reliable distributed cron scheduler (perfect for data synchronization jobs).
 
@@ -156,7 +171,7 @@ This demonstrates how FlowScale can act as a highly reliable distributed cron sc
 
 ---
 
-## 5. Heavy Batch Concurrency Demo
+## 6. Heavy Batch Concurrency Demo
 
 This demonstrates FlowScale's ability to horizontally scale and process large batches of background tasks across multiple workers concurrently.
 

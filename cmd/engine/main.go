@@ -251,14 +251,14 @@ func main() {
 	limiter := rate.NewLimiter(rate.Limit(100), 50)
 	var handler http.Handler = mux
 	if isAPI {
-		// Wrap with CORS
-		handler = api.CorsMiddleware(handler)
 		// Wrap with Auth
 		handler = api.AuthMiddleware(handler)
 
 		handler = otelhttp.NewHandler(handler, "engine-api")
 		handler = api.BackpressureMiddleware(mq, 5000, handler)
 		handler = api.RateLimiterMiddleware(limiter, handler)
+		// Wrap with CORS as the outermost middleware so error responses (401/429/503) include CORS headers
+		handler = api.CorsMiddleware(handler)
 	}
 
 	addr := ":" + cfg.Port

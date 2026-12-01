@@ -30,6 +30,7 @@ func (h *SeedHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		{Name: "ECommerce-HappyPath", Activities: []models.Activity{{Name: "reserve-inventory", Timeout: "5m"}, {Name: "charge-card", Timeout: "5m"}}},
 		{Name: "ECommerce-RetryDemo", Activities: []models.Activity{{Name: "reserve-inventory", Timeout: "5m"}, {Name: "create-shipment", Timeout: "5m", RetryPolicy: &models.RetryPolicy{MaxAttempts: 3, BackoffCoefficient: 1.5, InitialInterval: "2s"}}}},
 		{Name: "ECommerce-SagaDemo", Activities: []models.Activity{{Name: "reserve-inventory", Timeout: "5m", Compensation: "release-inventory"}, {Name: "charge-card", Timeout: "5m", Compensation: "refund-payment"}, {Name: "always-fail", Timeout: "5m", RetryPolicy: &models.RetryPolicy{MaxAttempts: 1}}}},
+		{Name: "ECommerce-FailureDemo", Activities: []models.Activity{{Name: "reserve-inventory", Timeout: "5m"}, {Name: "always-fail", Timeout: "5m", RetryPolicy: &models.RetryPolicy{MaxAttempts: 2, BackoffCoefficient: 1.5, InitialInterval: "1s"}}}},
 		{Name: "Data-Sync-Cron", Activities: []models.Activity{{Name: "extract-data", Timeout: "5m"}, {Name: "transform-data", Timeout: "5m"}, {Name: "load-data", Timeout: "5m"}}},
 		{Name: "Heavy-Batch-Demo", Activities: []models.Activity{
 			{Name: "process-chunk-1", Timeout: "5m"},

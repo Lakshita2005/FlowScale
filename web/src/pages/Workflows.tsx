@@ -118,9 +118,13 @@ const Workflows = () => {
     try {
       await api.post('/workflows/seed');
       alert('Seed complete!');
-      fetchWorkflows();
+      if (page !== 0) {
+        setPage(0);
+      } else {
+        fetchWorkflows();
+      }
     } catch (e: any) {
-      alert('Failed to seed: ' + e.message);
+      alert('Failed to seed: ' + (e.response?.data || e.message));
     }
   };
 
